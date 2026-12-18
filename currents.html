@@ -42,7 +42,6 @@
         <img src="assets/currents.jpg" class="media-img" alt="Currents Themed Tileset">
       </div>
       <p class="text-center mt-3 d-flex flex-wrap justify-content-center gap-2">
-        <!-- TODO: after copying your Lab 3 folder in as "lab3", the explainer link works; paste your Mapbox share link on the second button -->
         <a class="btn btn-primary" href="lab3/index.html">Read the explainer</a>
         <a class="btn btn-outline-primary" href="mapbox://styles/jvespalec/cmwrg2eip01g301rw4923amfl" target="_blank" rel="noopener">Explore the full tileset</a>
       </p>
@@ -52,11 +51,13 @@
       <div class="row g-4">
         <div class="col-md-8">
           <h2>Artist&rsquo;s Statement</h2>
-          <p>This was the third lab in my Graphic Design in Cartography class, and I used Mapbox Studio to design a custom tileset and basemap. I based mine on my favorite musical artist, Tame Impala, and specifically the album <em>Currents</em>. Instead of treating the basemap as a neutral backdrop, I let the mood of the music guide my design choices, resulting in a dark, purple-toned world map. I made decisions about [color, labels, water and land features] to capture that feel while keeping the map readable. Designing a basemap meant thinking about every layer, and how each one affects the overall look. The explainer linked on this page walks through those design choices step by step, and the full tileset is available to explore. This lab showed me how much a basemap's style can change the story a map tells.</p>
+          <p>For this lab, I designed a Mapbox Studio basemap inspired by Tame Impala&rsquo;s 2015 album <em>Currents</em>, since they&rsquo;re my top artist on Spotify. I started with the album cover and used its defining elements of wavy purples and greys with pops of yellow and red to create the theme. I pulled the palette straight from the cover, using deep purple shades with lavender for the base layers and saving the red and yellow for small accents, like the city and POI labels. To get the hazy texture, I experimented with Mapbox&rsquo;s contour layers, adjusting color, opacity and line weight until they looked sort of soft and glowing and a bit like a neon Miami Vice sunset. Microgramma, the typeface on the album cover, labels continents and countries, and Avant Garde handles most of the other labels. I also marked the venues from the <em>Currents</em> tour with a red sound wave icon, using Python to geocode their locations. My favorite part was zooming around to see how the same style looks in very different places, and overall, I think it captures the vibe of Tame Impala in map form!</p>
+        </div>
+        <div class="col-md-4">
           <h2>Tools Used</h2>
-          <ul><li>Mapbox Studio</li></ul>
+          <ul><li>Mapbox Studio</li><li>Jupyter Notebook (Python)</li></ul>
           <h2>Data Sources</h2>
-          <p>[Source and year]</p>
+          <p>Geographic data from Mapbox and OpenStreetMap. Tour venue locations geocoded with Python. Sound wave icon by kiddo, from the Noun Project.</p>
         </div>
       </div>
     </div>
