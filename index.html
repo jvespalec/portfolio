@@ -1,84 +1,203 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="light">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Home | JT Vespalec</title>
-  <link rel="preconnect" href="https://api.fontshare.com">
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=sentient@400,500,700&display=swap">
-  <link rel="stylesheet" href="css/bootstrap.css">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="lib/theme.js"></script>
-</head>
-<body>
-  <nav class="navbar navbar-expand-md navbar-dark">
-    <div class="container">
-      <a class="navbar-brand" href="index.html">JT Vespalec</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span> Menu
-      </button>
-      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-        <ul class="navbar-nav">
-          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="gis.html">GIS</a></li>
-          <li class="nav-item"><a class="nav-link" href="data-science.html">Data Science</a></li>
-          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="resume.html">Resume</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width">
+        <title>Currents</title>
 
-  <main>
-    <div class="jumbotron">
-      <div class="container">
-        <div class="row align-items-center g-4">
-          <div class="col-md-7">
-            <h1>JT Vespalec</h1>
-            <p class="lead mt-4">Hey there, thanks for stopping by! I'm JT, a third-year student at the University of Wisconsin-Madison studying Data Science and Cartography/GIS. On this site, you'll find some of my data science and cartography projects, as well as how to contact me.</p>
-          </div>
-          <!-- Hidden on phones, as in your mobile wireframe -->
-          <div class="col-md-5 d-none d-md-block text-center">
-            <img src="assets/fire.JPG" class="headshot" alt="Portrait of JT Vespalec">
-          </div>
-        </div>
-      </div>
-    </div>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="lib/scrollmap.css">
 
-    <div class="container section">
-      <div class="row g-4">
-        <div class="col-md-6">
-          <div class="card h-100">
-            <a class="preview" href="gis.html"><img class="card-img-top" src="assets/pickleball.jpg" style="object-position:center" alt="Preview of GIS Projects"><span aria-hidden="true">Explore &rarr;</span></a>
-            <div class="card-body">
-              <h2 class="card-title">GIS Projects</h2>
-              <a href="gis.html" class="btn btn-primary">View all</a>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Questrial&display=swap" rel="stylesheet">
+    </head>
+
+    <body>
+    <div class="content">
+
+        <div class="row" style="background-image:linear-gradient(rgba(23,19,27,0.5), rgba(23,19,27,0.5)), url(assets/world2.png); background-size:cover; background-position:center; background-repeat:no-repeat;">
+            <div class="center title">
+                <h1 aria-label="Currents"><span style="--i:0">C</span><span style="--i:1">u</span><span style="--i:2">r</span><span style="--i:3">r</span><span style="--i:4">e</span><span style="--i:5">n</span><span style="--i:6">t</span><span style="--i:7">s</span></h1>
+                <p class="author">JT Vespalec</p>
             </div>
-          </div>
         </div>
-        <div class="col-md-6">
-          <div class="card h-100">
-            <a class="preview" href="data-science.html"><img class="card-img-top" src="assets/fairytales.jpg" style="object-position:center" alt="Preview of Data Science Projects"><span aria-hidden="true">Explore &rarr;</span></a>
-            <div class="card-body">
-              <h2 class="card-title">Data Science Projects</h2>
-              <a href="data-science.html" class="btn btn-primary">View all</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </main>
 
-  <footer>
-    <div class="container text-center">
-      <p class="mb-2">
-        <a href="mailto:jtvespalec@att.net">Email</a> &bull;
-        <a href="https://www.linkedin.com/in/jt-vespalec-7174a2350/">LinkedIn</a> &bull;
-        <a href="https://github.com/jvespalec">GitHub</a>
-      </p>
-      <button id="themeToggle" class="btn btn-sm btn-outline-light" type="button">Dark mode</button>
+        <div class="row">
+            <div class="center">
+                <p>My map style is inspired by the visual aesthetic of Tame Impala's 2015 album <i>Currents</i>. Just scroll on, and <i>Let It Happen</i>.</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="left">
+                <img class="fit" src="assets/currents_albumcover.png">
+            </div>
+            <div class="right">
+                <p class="vert-center">It all starts with the album cover. Besides Tame Impala being my top artist on Spotify, I was drawn to the wavy, blurred, almost fuzzy appearance of the artwork, and to its combination of purples and greys, contrasted with vibrant pops of yellow and red.</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="left">
+                <p class="vert-center">The hazy texture was also inspired by a neon, Miami Vice-esque sunset, where oversaturated pinks and purples create a glowing sky.</p>
+            </div>
+            <div class="right">
+                <img class="fit" src="assets/inspiration-miami.png">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="left">
+                <img class="fit" src="assets/inspiration-contours.png">
+            </div>
+            <div class="right">
+                <p class="vert-center">Prominent contour lines floating over dark terrain tied the two together: lines that flow like the album cover and glow like a sunset from Miami Vice.</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="left">
+                <p class="vert-center"><b>Color.</b> The palette comes directly from the album. Deep plum and purple tones form the base layers of the map, with lighter lavender and grey accents dispersed throughout. Small amounts of red and yellow provide some much-needed contrast on top of the sea of purples and greys.</p>
+            </div>
+            <div class="right">
+                <img class="fit" src="assets/colorpalette.png">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="left">
+                <img class="fit" src="assets/texture.png">
+                <img class="fit" src="assets/gulfofmexico.png">
+            </div>
+            <div class="right">
+                <p class="vert-center"><b>Form and texture.</b> I wanted to recreate the album cover's distinctive texture as closely as possible. To my delight, Mapbox Studio came equipped with multiple contour layers I could use! I experimented with these layers, varying color, opacity, and line weight to create a soft, hazy appearance.<br><br><i>Left: the Gulf of <s>America</s> Mexico, with its contours fanning out from the coastline.</i></p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="left">
+                <img class="fit" src="assets/microgramma.png">
+                <img class="fit" src="assets/avant_garde.png">
+            </div>
+            <div class="right">
+                <p class="vert-center"><b>Type.</b> Microgramma, the typeface on the album cover, is the primary font for prominent labels such as continents and countries. Avant Garde serves as a complementary sans serif for most other labels and geographic features.</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="left">
+                <p class="vert-center">To tie the map back to the music theme, a red sound wave symbol (source: Noun Project) marks the venues on Tame Impala's <i>Currents</i> Tour, held after the album's release between 2015 and 2017. <i>Right: Kobetamendi in Bilbao, Spain where Tame Impala performed on his Currents tour in July 2016</i></p>
+            </div>
+            <div class="right">
+                <img class="fit" src="assets/bilbao.png">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="center">
+                <p>Let's compare four distinct locations around the world with four distinct geographies.</p>
+            </div>
+        </div>
+
+        <div class="scroll-container">
+            <div class="background-item">
+                <img src="assets/outback2.png" data-slide="1" class="fill">
+                <img src="assets/nyc.png" data-slide="2" class="fill hidden">
+                <img src="assets/bergen.png" data-slide="3" class="fill hidden">
+                <img src="assets/amazon.png" data-slide="4" class="fill hidden">
+            </div>
+            <div class="foreground-item">
+                <div class="row">
+                    <div class="center background-transparent rounded">
+                        <p class="no-margin">First, Tame Impala's home country, Australia, featuring a small town in the middle of the Outback.</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="center background-transparent rounded">
+                        <p class="no-margin">Next, Manhattan, NYC.</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="center background-transparent rounded">
+                        <p class="no-margin">Then the Norwegian fjords with its dominant coastlines complemented by jagged terrain.</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="center background-transparent rounded">
+                        <p class="no-margin">Finally, the Amazonas region of Brazil: a flat and wet region with bright rivers standing out.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="center">
+                <p>Now let's zoom in. Below is the tileset at five scales, from the whole world down to a city scale.</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="center-wide">
+                <div class="slideshow-container">
+                    <div class="slide">
+                        <img src="assets/world2.png">
+                        <p class="caption">World view.</p>
+                    </div>
+                    <div class="slide">
+                        <img src="assets/title.png">
+                        <p class="caption">National view of the United States.</p>
+                    </div>
+                    <div class="slide">
+                        <img src="assets/midwest.png">
+                        <p class="caption">Regional view of the Midwest.</p>
+                    </div>
+                    <div class="slide">
+                        <img src="assets/chicago.png">
+                        <p class="caption">City view of the Chicagoland area.</p>
+                    </div>
+                    <div class="slide">
+                        <img src="assets/chicago_zoomedin.png">
+                        <p class="caption">Zoomed-in city view of Chicago.</p>
+                    </div>
+                    <a class="prev">&#10094;</a>
+                    <a class="next">&#10095;</a>
+                    <div class="slideshow-dots">
+                        <span class="dot" id="1"></span>
+                        <span class="dot" id="2"></span>
+                        <span class="dot" id="3"></span>
+                        <span class="dot" id="4"></span>
+                        <span class="dot" id="5"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="center">
+                <p>Explore the full tileset below. <i>Eventually</i>, you'll find every stop on the tour.</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="center-wide">
+                <iframe class="fit" src="https://api.mapbox.com/styles/v1/jvespalec/cmwrg2eip01g301rw4923amfl.html?title=view&access_token=pk.eyJ1IjoianZlc3BhbGVjIiwiYSI6ImNtdnZlZDJzMTA0OXAyeXEydXJ3dGx4YWoifQ.wmuQnoXfOmosGmtCvpBzag&zoomwheel=true&fresh=true#1.11/14.8/25.8"></iframe>
+            </div>
+        </div>
+
+        <div class="row no-margin">
+            <div class="center">
+                <div class="credits">
+                    <p><b>Credits:</b></p>
+                    <p>Map created with Mapbox Studio</p>
+                    <p>Geographic data from Mapbox and OpenStreetMap</p>
+                    <p>Tour venue locations geocoded using Python</p>
+                    <p>Sound wave icon by kiddo, from the Noun Project</p>
+                    <p>Inspired by <i>Currents</i> (2015) by Tame Impala</p>
+                </div>
+            </div>
+        </div>
+
     </div>
-  </footer>
-  <script src="lib/bootstrap.js"></script>
-</body>
+    <script type="text/javascript" src="lib/scrollmap.js"></script>
+    </body>
 </html>
