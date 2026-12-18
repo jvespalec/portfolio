@@ -1,0 +1,505 @@
+---
+title: "German 280 Final Project"
+output: html_document
+date: "2025-11-18"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+# read in .txt files
+library(readr)
+install.packages("tidytext")
+
+# Little Red Riding Hood
+lrrh1697 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrc_perrault_1697.txt")
+lrrh1808 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_london_1808.txt")
+lrrh1812 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_grimm_1812.txt")
+lrrh1819 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_grimm_1819.txt")
+lrrh1829 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_lehnert_1829.txt")
+lrrh1829.2 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_barker_1829.txt")
+lrrh1837 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_grimm_1837.txt")
+lrrh1840 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_grimm_1840.txt")
+lrrh1843 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_summerly_1843.txt")
+lrrh1843.2 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_grimm_1843.txt")
+lrrh1850 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_grimm_1850.txt")
+lrrh1857 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_grimm_1857.txt")
+lrrh1867 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_schneller_1867.txt")
+lrrh1867.2 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_loring_1867.txt")
+lrrh1870 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_millien_1870.txt")
+lrrh1882 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrc_crane_1882.txt")
+lrrh1883 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_doty_1883.txt")
+lrrh1884 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrc_hunt_1884.txt")
+lrrh1886 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_wlislocki_1886.txt")
+lrrh1889 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_lang_1889.txt")
+lrrh1889.2 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_wratislaw_1889.txt")
+lrrh1890 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_lang_1890.txt")
+lrrh1895 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_lang_1895.txt")
+lrrh1901 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_welsh_1901.txt")
+lrrh1909 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_lucas_1909.txt")
+lrrh1921 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_johnson_1921.txt")
+lrrh1922 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_samber_1922.txt")
+lrrh1930 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_ireland_1930.txt")
+lrrh1935 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_ireland_1935.txt")
+lrrh1937 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/little red riding hood/lrrh_ireland_1937.txt")
+```
+
+```{r}
+# Hansel and Gretel
+hg1697 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_perrault_1697.txt")
+hg1729 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_samber_1729.txt")
+hg1812 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_grimm_1812.txt")
+hg1819 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_grimm_1819.txt")
+hg1837 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_grimm_1837.txt")
+hg1840 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_grimm_1840.txt")
+hg1843 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_grimm_1843.txt")
+hg1848 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_taylor_1848.txt")
+hg1850 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_grimm_1850.txt")
+hg1857 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_grimm_1857.txt")
+hg1863 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_haupt_1863.txt")
+hg1876 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/rolandandmaybird_taylor_1876.txt")
+hg1876.2 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_grimm_1876.txt")
+hg1882 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_crane_1882.txt") 
+hg1884 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_hunt_1884.txt") 
+hg1884.2 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_gregor_1884.txt")
+hg1889 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_sellar_1889.txt") 
+hg1895 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_jacobs_1895.txt")
+hg1899 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_kosch_1899.txt")
+hg1905 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_taylor_1905.txt")
+hg1906 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_lang_1906.txt")
+hg1909 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_lucas_1909.txt")
+hg1912 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_taylor_1912.txt")
+hg1915 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_gaster_1915.txt")
+hg1916 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_putnam_1916.txt")
+hg1921 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/houseofcandy_smetanka_1921.txt")
+hg1921.2 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_fansler_1921.txt")
+hg1922 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_parsons_1922.txt")
+hg1924 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_beckwith_1924.txt")
+hg1930 = read_file("/Users/jtvespalec/Downloads/german 280/final project/files/hansel and gretel/h&g_elliott_1930.txt") 
+```
+
+```{r}
+library(dplyr)
+library(tibble)
+install.packages("syuzhet")
+install.packages("udpipe")
+library(udpipe)
+
+model = udpipe_download_model(language = "english")
+model = udpipe_load_model(model$file_model)
+
+# dataframe of all texts
+texts = tibble(
+  tale = c(rep("Little Red Riding Hood", 30), rep("Hansel and Gretel", 30)),
+  year = c(1697,1808,1812,1819,1829,1829,1837,1840,1843,1843,1850,1857,1867,1867,1870,1882,1883,1884,1886,1889,1889,1890,1895,1901,1909,1921,1922,1930,1935,1937,
+           1697,1729,1812,1819,1837,1840,1843,1848,1850,1857,1863,1876,1876,1882,1884,1884,1889,1895,1899,1905,1906,1909,1912,1915,1916,1921,1921,1922,1924,1930),
+  text = c(lrrh1697,lrrh1808,lrrh1812,lrrh1819,lrrh1829,lrrh1829.2,lrrh1837,lrrh1840,lrrh1843,lrrh1843.2,lrrh1850,lrrh1857,lrrh1867,lrrh1867.2,lrrh1870,lrrh1882,lrrh1883,
+           lrrh1884,lrrh1886,lrrh1889,lrrh1889.2,lrrh1890,lrrh1895,lrrh1901,lrrh1909,lrrh1921,lrrh1922,lrrh1930,lrrh1935,lrrh1937,hg1697,hg1729,hg1812,hg1819,hg1837,
+           hg1840,hg1843,hg1848,hg1850,hg1857,hg1863,hg1876,hg1876.2,hg1882,hg1884,hg1884.2,hg1889,hg1895,hg1899,hg1905,hg1906,hg1909,hg1912,hg1915,hg1916,hg1921,
+           hg1921.2,hg1922,hg1924,hg1930))
+
+# lowercase, remove punctuation
+library(tidytext)
+
+tokens = texts %>%
+  unnest_tokens(word, text)
+
+# categorizing words
+fear_words <- c(
+  "afraid", "alone", "attack", "attacked", "attacking", "attacks",
+  "beast", "beasts", "beg", "begged", "begging",
+  "bite", "bites", "bit", "bitten", "biting",
+  "bleed", "bled", "bleeding",
+  "branches",
+  "cage", "caged",
+  "capture", "captured", "capturing",
+  "chase", "chased", "chasing", "chases",
+  "cold", "colder", "coldest",
+  "creature", "creatures",
+  "cruel",
+  "curse", "cursed", "curses", "cursing",
+  "danger", "dangerous",
+  "dark", "darken", "darkened",
+  "dead", "death", "dying",
+  "deep", "deeper", "deepest", "deeply",
+  "demon", "demons",
+  "despair", "despaired",
+  "devour",
+  "dim", "dimly",
+  "drag", "dragged", "dragging",
+  "eat", "eats", "ate", "eaten", "eating",
+  "enchanted", "enchantment",
+  "escape", "escaped", "escaping", "escapes",
+  "evil", "evilness",
+  "fear", "fearful",
+  "flee", "fled", "fleeing", "flees",
+  "fog", "foggy",
+  "forest", "woods", "trees",
+  "fright", "frightened",
+  "ghost", "ghosts",
+  "giant", "giants",
+  "gloom", "gloomy",
+  "grab", "grabbed", "grabbing",
+  "haunt", "haunted", "haunting",
+  "harm", "harmed", "harming",
+  "hide", "hides", "hid", "hidden", "hiding",
+  "hound", "hounds",
+  "horror",
+  "hunt", "hunted", "hunting", "hunts",
+  "hunger", "hungry", "starve", "starving",
+  "killer", "kill",
+  "lost",
+  "monster", "monsters",
+  "night", "nighttime",
+  "ogre", "ogres",
+  "panic",
+  "path", "pathway",
+  "perish", "perished",
+  "plead", "pleaded",
+  "prisoner",
+  "pursue", "pursued", "pursuing",
+  "run", "ran",
+  "scared",
+  "scream", "screamed", "screaming",
+  "seize", "seized", "seizing",
+  "shadow", "shadows",
+  "shake", "shook", "shaking",
+  "shiver", "shivered", "shivering",
+  "silent", "silence",
+  "slash", "slashed", "slashing",
+  "snatch", "snatched", "snatching",
+  "sorcerer", "sorceress",
+  "spirit", "spirits",
+  "stab", "stabbed", "stabbing",
+  "storm", "storms", "stormy",
+  "strike", "striking", "struck",
+  "swallow", "swallowed", "swallowing",
+  "terror", "terrified",
+  "thicket", "thickets",
+  "threat", "threats",
+  "trap", "trapped", "trapping",
+  "tremble", "trembled", "trembling",
+  "unknown",
+  "wander", "wandered", "wandering",
+  "warn", "warned", "warning",
+  "weep", "wept", "weeping",
+  "wicked", "wickedly",
+  "witch", "witches",
+  "wolf", "wolves",
+  "wound", "wounded", "wounding"
+)
+
+
+library(ggplot2)
+
+# "fear" word prevalence
+fear_density = texts %>%
+  unnest_tokens(word, text) %>%
+  mutate(fear = word %in% fear_words) %>%
+  group_by(tale, year) %>%   
+  summarize(
+    total_words = n(),
+    fear_words = sum(fear),
+    density = fear_words / total_words * 1000,
+    .groups = "drop"
+  )
+```
+
+## Analysis Part 2
+
+```{r}
+# Assuming `fear_density` exists with columns: tale, year, density, total_words, fear_words
+install.packages("tidytext")
+library(tidytext)
+library(dplyr)
+
+# overview
+fear_density %>% group_by(tale) %>%
+  summarize(n = n(),
+            mean_density = mean(density),
+            median_density = median(density),
+            sd_density = sd(density),
+            min_density = min(density),
+            max_density = max(density))
+
+# Find top 5 highest-density texts and lowest
+fear_density %>% arrange(desc(density)) %>% head(10)
+fear_density %>% arrange(density) %>% head(10)
+
+# See token counts distribution
+texts %>% mutate(total_words = nchar(text) - nchar(gsub("\\w+", "", text))) # crude fallback or compute properly
+# better: recompute totals from tokens if you have tokens df
+token_counts <- texts %>% unnest_tokens(word, text) %>% count(tale, year, name = "total_words")
+token_counts %>% arrange(total_words) %>% head(10)
+
+fear_density %>%
+  arrange(desc(fear_words)) %>%
+  slice(2:5)
+
+```
+```{r}
+# Show word-level counts for your fear lexicon
+fear_words <- c(
+  "afraid", "alone", "attack", "attacked", "attacking", "attacks",
+  "beast", "beasts", "beg", "begged", "begging",
+  "bite", "bites", "bit", "bitten", "biting",
+  "bleed", "bled", "bleeding",
+  "branches",
+  "cage", "caged",
+  "capture", "captured", "capturing",
+  "chase", "chased", "chasing", "chases",
+  "cold", "colder", "coldest",
+  "creature", "creatures",
+  "cruel",
+  "curse", "cursed", "curses", "cursing",
+  "danger", "dangerous",
+  "dark", "darken", "darkened",
+  "dead", "death", "dying",
+  "deep", "deeper", "deepest", "deeply",
+  "demon", "demons",
+  "despair", "despaired",
+  "devour",
+  "dim", "dimly",
+  "drag", "dragged", "dragging",
+  "eat", "eats", "ate", "eaten", "eating",
+  "enchanted", "enchantment",
+  "escape", "escaped", "escaping", "escapes",
+  "evil", "evilness",
+  "fear", "fearful",
+  "flee", "fled", "fleeing", "flees",
+  "fog", "foggy",
+  "forest", "woods", "trees",
+  "fright", "frightened",
+  "ghost", "ghosts",
+  "giant", "giants",
+  "gloom", "gloomy",
+  "grab", "grabbed", "grabbing",
+  "haunt", "haunted", "haunting",
+  "harm", "harmed", "harming",
+  "hide", "hides", "hid", "hidden", "hiding",
+  "hound", "hounds",
+  "horror",
+  "hunt", "hunted", "hunting", "hunts",
+  "hunger", "hungry", "starve", "starving",
+  "killer", "kill",
+  "lost",
+  "monster", "monsters",
+  "night", "nighttime",
+  "ogre", "ogres",
+  "panic",
+  "path", "pathway",
+  "perish", "perished",
+  "plead", "pleaded",
+  "prisoner",
+  "pursue", "pursued", "pursuing",
+  "run", "ran",
+  "scared",
+  "scream", "screamed", "screaming",
+  "seize", "seized", "seizing",
+  "shadow", "shadows",
+  "shake", "shook", "shaking",
+  "shiver", "shivered", "shivering",
+  "silent", "silence",
+  "slash", "slashed", "slashing",
+  "snatch", "snatched", "snatching",
+  "sorcerer", "sorceress",
+  "spirit", "spirits",
+  "stab", "stabbed", "stabbing",
+  "storm", "storms", "stormy",
+  "strike", "striking", "struck",
+  "swallow", "swallowed", "swallowing",
+  "terror", "terrified",
+  "thicket", "thickets",
+  "threat", "threats",
+  "trap", "trapped", "trapping",
+  "tremble", "trembled", "trembling",
+  "unknown",
+  "wander", "wandered", "wandering",
+  "warn", "warned", "warning",
+  "weep", "wept", "weeping",
+  "wicked", "wickedly",
+  "witch", "witches",
+  "wolf", "wolves",
+  "wound", "wounded", "wounding"
+)
+
+
+tokens <- texts %>% unnest_tokens(word, text)
+
+tokens %>%
+  filter(word %in% fear_words) %>%
+  count(word, sort = TRUE)
+```
+
+```{r}
+# compute accurate token counts per doc
+doc_word_counts <- texts %>%
+  mutate(doc_id = row_number()) %>%
+  unnest_tokens(word, text) %>%
+  count(doc_id, name = "total_words") 
+
+# join to fear_density (ensure doc_id present)
+fear_density <- fear_density %>% mutate(doc_id = row_number()) # if matched order; better to track earlier
+fear_density2 <- fear_density %>% left_join(doc_word_counts, by = "doc_id")
+
+# filter out very short texts, e.g., < 200 words
+fear_density_filtered <- fear_density2 %>% filter(total_words.x >= 200)
+
+# recompute summary
+fear_density_filtered %>% group_by(tale) %>% summarize(mean_density = mean(density))
+
+```
+
+```{r}
+library(ggplot2)
+
+fear_density2 = fear_density2 %>%
+  mutate(era = case_when(
+    year < 1850 ~ "pre-1850",
+    year >= 1850 & year < 1900 ~ "1850-1899",
+    year >= 1900 & year < 1950 ~ "1900-1949",
+    year >= 1950 ~ "1950+"
+  ))
+
+# Trend line
+ggplot(fear_density2, aes(x = year, y = density, color = tale)) +
+  geom_point(alpha = .6) +
+  geom_smooth(method = "loess", se = FALSE, size = 1.2) +
+  facet_wrap(~tale) +
+  theme_minimal() +
+  labs(y = "Fear-related words / 1000 words", title = "Fear-related Word Prevalence by Tale")
+
+# Box plots grouped by era
+ggplot(fear_density2, aes(x = era, y = density, fill = tale)) +
+  geom_boxplot(position = position_dodge(width = .9)) +
+  labs(title = "Fear-related Word Prevalence by Era")
+
+```
+
+```{r}
+# compute mean densities per era
+era_summary <- fear_density2 %>%
+  group_by(tale, era) %>%
+  summarize(mean_density = mean(density), sd_density = sd(density), n = n(), .groups = "drop")
+
+print(era_summary)
+```
+
+```{r}
+library(dplyr)
+library(tidyr)
+library(tidytext)
+library(stringr)
+
+# Example fear word list
+fear_words <- c(
+  "afraid", "alone", "attack", "attacked", "attacking", "attacks",
+  "beast", "beasts", "beg", "begged", "begging",
+  "bite", "bites", "bit", "bitten", "biting",
+  "bleed", "bled", "bleeding",
+  "branches",
+  "cage", "caged",
+  "capture", "captured", "capturing",
+  "chase", "chased", "chasing", "chases",
+  "cold", "colder", "coldest",
+  "creature", "creatures",
+  "cruel",
+  "curse", "cursed", "curses", "cursing",
+  "danger", "dangerous",
+  "dark", "darken", "darkened",
+  "dead", "death", "dying",
+  "deep", "deeper", "deepest", "deeply",
+  "demon", "demons",
+  "despair", "despaired",
+  "devour",
+  "dim", "dimly",
+  "drag", "dragged", "dragging",
+  "eat", "eats", "ate", "eaten", "eating",
+  "enchanted", "enchantment",
+  "escape", "escaped", "escaping", "escapes",
+  "evil", "evilness",
+  "fear", "fearful",
+  "flee", "fled", "fleeing", "flees",
+  "fog", "foggy",
+  "forest", "woods", "trees",
+  "fright", "frightened",
+  "ghost", "ghosts",
+  "giant", "giants",
+  "gloom", "gloomy",
+  "grab", "grabbed", "grabbing",
+  "haunt", "haunted", "haunting",
+  "harm", "harmed", "harming",
+  "hide", "hides", "hid", "hidden", "hiding",
+  "hound", "hounds",
+  "horror",
+  "hunt", "hunted", "hunting", "hunts",
+  "hunger", "hungry", "starve", "starving",
+  "killer", "kill",
+  "lost",
+  "monster", "monsters",
+  "night", "nighttime",
+  "ogre", "ogres",
+  "panic",
+  "path", "pathway",
+  "perish", "perished",
+  "plead", "pleaded",
+  "prisoner",
+  "pursue", "pursued", "pursuing",
+  "run", "ran",
+  "scared",
+  "scream", "screamed", "screaming",
+  "seize", "seized", "seizing",
+  "shadow", "shadows",
+  "shake", "shook", "shaking",
+  "shiver", "shivered", "shivering",
+  "silent", "silence",
+  "slash", "slashed", "slashing",
+  "snatch", "snatched", "snatching",
+  "sorcerer", "sorceress",
+  "spirit", "spirits",
+  "stab", "stabbed", "stabbing",
+  "storm", "storms", "stormy",
+  "strike", "striking", "struck",
+  "swallow", "swallowed", "swallowing",
+  "terror", "terrified",
+  "thicket", "thickets",
+  "threat", "threats",
+  "trap", "trapped", "trapping",
+  "tremble", "trembled", "trembling",
+  "unknown",
+  "wander", "wandered", "wandering",
+  "warn", "warned", "warning",
+  "weep", "wept", "weeping",
+  "wicked", "wickedly",
+  "witch", "witches",
+  "wolf", "wolves",
+  "wound", "wounded", "wounding"
+)
+
+# Make sure fear words are lowercase
+fear_words <- tolower(fear_words)
+
+# --- PROCESS STORIES ---
+results <- df %>%
+  # Ensure the text column exists & is character
+  mutate(texts = as.character(texts)) %>%
+  
+  # Tokenize
+  unnest_tokens(word, texts) %>%
+  
+  # Only keep fear words
+  filter(word %in% fear_words) %>%
+  
+  # Count fear words per story
+  count(title, sort = TRUE)
+
+# Top 3 stories
+top3 <- results %>% slice_max(n, n = 3)
+
+top3
+
+
+```
+
