@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Fear Language is Encoded in Fairytales | JT Vespalec</title>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=sentient@400,500,700&display=swap">
+  <link rel="stylesheet" href="css/bootstrap.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="lib/theme.js"></script>
+</head>
+<body>
+  <nav class="navbar navbar-expand-md navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">JT Vespalec</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span> Menu
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="gis.html">GIS</a></li>
+          <li class="nav-item"><a class="nav-link active" href="data-science.html">Data Science</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="resume.html">Resume</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="jumbotron">
+      <div class="container">
+        <h1>How Fear Language is Encoded in Fairytales</h1>
+        <p class="lead mb-0">GERMAN 280 Final Project</p>
+      </div>
+    </div>
+
+    <div class="container section">
+      <div class="text-center">
+        <img src="assets/fairytales.jpg" class="media-img" alt="How Fear Language is Encoded in Fairytales">
+      </div>
+      <p class="text-center mt-3 d-flex flex-wrap justify-content-center gap-2">
+        <a class="btn btn-primary" href="assets/fairytales-code.Rmd" download>Download the R Markdown file</a>
+      </p>
+      <details class="code-view mt-3">
+        <summary>View the full code</summary>
+        <pre><code id="code">Loading&hellip;</code></pre>
+      </details>
+    </div>
+
+    <div class="container section">
+      <div class="row g-4">
+        <div class="col-md-8">
+          <h2>About this project</h2>
+          <p>This was a self-driven project for my German fairytales literature class. The topic was completely open, so I combined my interests in data science and linguistics to ask whether fear-related language changes over time. Using a scientific method approach in RStudio, I measured how prevalent fear-related words were across versions of two famous tales, <em>Little Red Riding Hood</em> and <em>Hansel &amp; Gretel</em>, and how that prevalence shifted over the years.</p>
+        </div>
+        <div class="col-md-4">
+          <h2>Tools Used</h2>
+          <ul><li>R and RStudio</li><li>tidytext, dplyr and ggplot2</li></ul>
+          <h2>Data Sources</h2>
+          <p>Published versions of <em>Little Red Riding Hood</em> and <em>Hansel &amp; Gretel</em></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container section">
+      <h2>More projects</h2>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card h-100">
+            <a class="preview" href="hate-speech.html"><img class="card-img-top" src="assets/hate-speech.jpg" style="object-position:top" alt="Preview of Classifying Hate Speech on Reddit"><span aria-hidden="true">Explore &rarr;</span></a>
+            <div class="card-body">
+              <h3 class="card-title">Classifying Hate Speech on Reddit</h3>
+            <p class="card-text">STAT 451 Final Project</p>
+              <a href="hate-speech.html" class="btn btn-primary">See details</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card h-100">
+            <a class="preview" href="precipitation.html"><img class="card-img-top" src="assets/precipitation.jpg" style="object-position:top" alt="Preview of A Statistical Analysis of Precipitation &amp; Climate Change"><span aria-hidden="true">Explore &rarr;</span></a>
+            <div class="card-body">
+              <h3 class="card-title">A Statistical Analysis of Precipitation &amp; Climate Change</h3>
+            <p class="card-text">STAT 240 Final Project</p>
+              <a href="precipitation.html" class="btn btn-primary">See details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container text-center">
+      <p class="mb-2">
+        <a href="mailto:jtvespalec@att.net">Email</a> &bull;
+        <a href="https://www.linkedin.com/in/jt-vespalec-7174a2350/">LinkedIn</a> &bull;
+        <a href="https://github.com/jvespalec">GitHub</a>
+      </p>
+      <button id="themeToggle" class="btn btn-sm btn-outline-light" type="button">Dark mode</button>
+    </div>
+  </footer>
+  <script src="lib/bootstrap.js"></script>
+  <script>
+    // Loads assets/fairytales-code.Rmd into the page the first time the section is opened
+    document.querySelector(".code-view").addEventListener("toggle", function (e) {
+      var box = document.getElementById("code");
+      if (!e.target.open || box.dataset.done) return;
+      fetch("assets/fairytales-code.Rmd").then(function (r) { return r.text(); })
+        .then(function (t) { box.textContent = t; box.dataset.done = 1; })
+        .catch(function () { box.textContent = "Could not load the code here. Use the download button instead."; });
+    });
+  </script>
+</body>
+</html>
